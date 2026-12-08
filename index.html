@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemberitahuan Perpindahan — Aplikasi Nova</title>
+    
+    <!-- Memuat Tailwind CSS untuk styling responsif dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Memuat Google Fonts: Plus Jakarta Sans untuk tipografi yang hangat dan mudah dibaca -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Tailwind kustom untuk animasi lembut dan font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-medium': 'float 6s ease-in-out infinite reverse',
+                        'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.7s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+                            '50%': { transform: 'translateY(-18px) scale(1.04)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '0.7', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.05)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen w-full bg-gradient-to-br from-rose-50 via-orange-50/70 to-amber-50 text-slate-800 font-sans antialiased flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Elemen dekoratif latar belakang (ambient floating shapes) -->
+    <div aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <!-- Lingkaran pastel hangat kiri atas -->
+        <div class="absolute -top-24 -left-20 w-72 h-72 sm:w-96 sm:h-96 bg-rose-200/40 rounded-full blur-3xl animate-float-slow"></div>
+        <!-- Lingkaran pastel hangat kanan bawah -->
+        <div class="absolute -bottom-28 -right-20 w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-amber-200/45 rounded-full blur-3xl animate-float-medium"></div>
+        <!-- Aksen lembut di tengah -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-orange-100/50 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Kontainer Utama -->
+    <main class="relative z-10 w-full max-w-lg animate-fade-in-up">
+        <!-- Kartu Glassmorphic yang hangat dan elegan -->
+        <div class="bg-white/80 backdrop-blur-xl border border-white/90 rounded-3xl shadow-[0_20px_50px_-15px_rgba(244,63,94,0.12)] p-7 sm:p-10 text-center">
+            
+            <!-- Badge Pemberitahuan -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-100/80 text-rose-600 text-xs sm:text-sm font-semibold tracking-wide mb-6 shadow-sm">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
+                </span>
+                Info Perpindahan
+            </div>
+
+            <!-- Ikon Hangat (Hati & Kilauan) -->
+            <div class="mx-auto w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-400 p-[2px] shadow-lg shadow-rose-200/70 mb-6 animate-pulse-soft">
+                <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
+                    <svg class="w-9 h-9 sm:w-10 sm:h-10 text-rose-500" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M19 3v2M20 4h-2M5 17v1.5M5.75 17.75h-1.5" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Judul Ramah -->
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
+                Halo semuanya! <span class="inline-block" role="img" aria-label="Melambai">👋</span>
+            </h1>
+
+            <!-- Caption Utama -->
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+                Demi kenyamanan bersama website di alihfungsikan ke sini ya gays
+                <a 
+                    href="https://aplikasinova.my.id" 
+                    target="_self"
+                    rel="noopener"
+                    class="inline-flex items-center font-bold text-rose-600 hover:text-rose-700 underline decoration-rose-300 decoration-2 underline-offset-4 hover:decoration-rose-500 transition-colors duration-200 break-all"
+                >
+                    aplikasinova.my.id
+                </a>
+            </p>
+
+            <!-- Tombol Call-to-Action Utama -->
+            <div class="mb-8">
+                <a 
+                    href="https://aplikasinova.my.id" 
+                    target="_self"
+                    rel="noopener"
+                    class="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 active:scale-[0.98] text-white font-semibold text-base shadow-lg shadow-rose-500/25 hover:shadow-xl hover:shadow-rose-500/35 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-rose-200"
+                >
+                    <span>Kunjungi aplikasinova.my.id</span>
+                    <svg class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Garis pemisah lembut -->
+            <div class="w-16 h-1 bg-gradient-to-r from-transparent via-rose-200 to-transparent mx-auto rounded-full mb-6"></div>
+
+            <!-- Penutup yang penuh perhatian -->
+            <p class="text-sm sm:text-base text-slate-500 font-medium leading-relaxed">
+                Sekian terimakasih atas pengertiannya. Sampai jumpa di rumah baru kami! 🤍
+            </p>
+        </div>
+    </main>
+
+</body>
+</html>
